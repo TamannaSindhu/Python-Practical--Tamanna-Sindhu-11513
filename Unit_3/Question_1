@@ -1,0 +1,250 @@
+# Name: Tamanna Sindhu
+# Roll No: 11513
+# Unit: 3
+# Question No: 2
+
+class BankAccount:
+
+    # Class variables
+    total_accounts = 0
+    interest_rate = 5.0
+
+    def _init_(self, account_number, balance=0):
+        if not self.validate_account_number(account_number):
+            raise ValueError("Invalid account number!")
+
+        if balance < 0:
+            raise ValueError("Initial balance cannot be negative!")
+
+        self._account_number = account_number
+        self.__balance = balance
+        self.transaction_history = []
+
+        BankAccount.total_accounts += 1
+
+    # Static method
+    @staticmethod
+    def validate_account_number(account_number):
+        return (
+            isinstance(account_number, str)
+            and account_number.isdigit()
+            and len(account_number) == 10
+        )
+
+    # Deposit method
+    def deposit(self, amount):
+        if amount <= 0:
+            print("Enter a valid deposit amount!")
+            return
+
+        self.__balance += amount
+
+        self.transaction_history.append(
+            f"Deposited: Rs.{amount}"
+        )
+
+        print("Deposit successful!")
+
+    # Withdraw method
+    def withdraw(self, amount):
+        if amount <= 0:
+            print("Enter a valid withdrawal amount!")
+
+        elif amount > self.__balance:
+            print("Insufficient balance! Overdraft not allowed.")
+
+        else:
+            self.__balance -= amount
+
+            self.transaction_history.append(
+                f"Withdrawn: Rs.{amount}"
+            )
+
+            print("Withdrawal successful!")
+
+    # Transfer method
+    def transfer(self, receiver, amount):
+        if receiver is self:
+            print("Cannot transfer to the same account!")
+            return
+
+        if amount <= 0:
+            print("Invalid transfer amount!")
+            return
+
+        if amount > self.__balance:
+            print("Insufficient balance!")
+            return
+
+        self.__balance -= amount
+        receiver.__balance += amount
+
+        self.transaction_history.append(
+            f"Transferred Rs.{amount} to {receiver._account_number}"
+        )
+
+        receiver.transaction_history.append(
+            f"Received Rs.{amount} from {self._account_number}"
+        )
+
+        print("Transfer successful!")
+
+    # Display balance
+    def display_balance(self):
+        print("Account Number:", self._account_number)
+        print("Current Balance: Rs.", self.__balance)
+
+    # Display transaction history
+    def display_history(self):
+        print("\nTransaction History:")
+
+        if not self.transaction_history:
+            print("No transactions yet.")
+
+        else:
+            for transaction in self.transaction_history:
+                print(transaction)
+
+    # Class method
+    @classmethod
+    def update_interest_rate(cls, rate):
+        if rate < 0:
+            print("Interest rate cannot be negative!")
+        else:
+            cls.interest_rate = rate
+            print("Interest rate updated successfully!")
+
+    # Display bank information
+    @classmethod
+    def bank_info(cls):
+        print("Total Accounts:", cls.total_accounts)
+        print("Bank Interest Rate:", cls.interest_rate, "%")
+
+
+# Main program
+accounts = {}
+
+while True:
+
+    print("\n===== BANK MANAGEMENT SYSTEM =====")
+    print("1. Create Account")
+    print("2. Deposit Money")
+    print("3. Withdraw Money")
+    print("4. Transfer Money")
+    print("5. Check Balance")
+    print("6. Transaction History")
+    print("7. Update Interest Rate")
+    print("8. Bank Information")
+    print("9. Exit")
+
+    try:
+        choice = int(input("Enter your choice: "))
+
+    except ValueError:
+        print("Please enter a valid number!")
+        continue
+
+    if choice == 1:
+
+        acc_no = input("Enter 10-digit account number: ")
+
+        if not BankAccount.validate_account_number(acc_no):
+            print("Invalid account number!")
+            continue
+
+        if acc_no in accounts:
+            print("Account already exists!")
+            continue
+
+        try:
+            balance = float(input("Enter initial balance: "))
+
+            accounts[acc_no] = BankAccount(acc_no, balance)
+
+            print("Account created successfully!")
+
+        except ValueError as e:
+            print("Error:", e)
+
+    elif choice == 2:
+
+        acc_no = input("Enter account number: ")
+
+        if acc_no in accounts:
+            try:
+                amount = float(input("Enter deposit amount: "))
+                accounts[acc_no].deposit(amount)
+            except ValueError:
+                print("Enter a valid amount!")
+        else:
+            print("Account not found!")
+
+    elif choice == 3:
+
+        acc_no = input("Enter account number: ")
+
+        if acc_no in accounts:
+            try:
+                amount = float(input("Enter withdrawal amount: "))
+                accounts[acc_no].withdraw(amount)
+            except ValueError:
+                print("Enter a valid amount!")
+        else:
+            print("Account not found!")
+
+    elif choice == 4:
+
+        sender = input("Enter sender account number: ")
+        receiver = input("Enter receiver account number: ")
+
+        if sender in accounts and receiver in accounts:
+            try:
+                amount = float(input("Enter transfer amount: "))
+
+                accounts[sender].transfer(
+                    accounts[receiver], amount
+                )
+
+            except ValueError:
+                print("Enter a valid amount!")
+        else:
+            print("One or both accounts not found!")
+
+    elif choice == 5:
+
+        acc_no = input("Enter account number: ")
+
+        if acc_no in accounts:
+            accounts[acc_no].display_balance()
+        else:
+            print("Account not found!")
+
+    elif choice == 6:
+
+        acc_no = input("Enter account number: ")
+
+        if acc_no in accounts:
+            accounts[acc_no].display_history()
+        else:
+            print("Account not found!")
+
+    elif choice == 7:
+
+        try:
+            rate = float(input("Enter new interest rate: "))
+            BankAccount.update_interest_rate(rate)
+
+        except ValueError:
+            print("Enter a valid interest rate!")
+
+    elif choice == 8:
+
+        BankAccount.bank_info()
+
+    elif choice == 9:
+
+        print("Thank you for using Bank Management System!")
+        break
+
+    else:
+        print("Invalid choice! Please try again.")
