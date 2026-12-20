@@ -1,0 +1,14 @@
+AUDIO TRANSCRIPTION
+===================
+
+Audio File: sample_audio.mp3
+
+Transcription:
+Hello everyone.
+Welcome to our Python programming practical.
+Today we are learning about file handling.
+Python makes it easy to read and write files.
+We can also process text data using Python.
+Thank you for listening.
+
+Status: Transcription completed successfully
