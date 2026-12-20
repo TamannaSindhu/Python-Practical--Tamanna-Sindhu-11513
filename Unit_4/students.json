@@ -1,0 +1,87 @@
+{
+    "summary": {
+        "CSE": {
+            "count": 5,
+            "mean": 80.0,
+            "min": 65.0,
+            "max": 95.0
+        },
+        "AIML": {
+            "count": 4,
+            "mean": 78.25,
+            "min": 55.0,
+            "max": 92.0
+        },
+        "IT": {
+            "count": 3,
+            "mean": 73.33,
+            "min": 58.0,
+            "max": 90.0
+        }
+    },
+    "students": [
+        {
+            "ID": "101",
+            "Name": "Rahul",
+            "Branch": "CSE",
+            "Score": 85,
+            "Status": "Pass"
+        },
+        {
+            "ID": "102",
+            "Name": "Priya",
+            "Branch": "AIML",
+            "Score": 92,
+            "Status": "Pass"
+        },
+        {
+            "ID": "104",
+            "Name": "Sneha",
+            "Branch": "AIML",
+            "Score": 88,
+            "Status": "Pass"
+        },
+        {
+            "ID": "105",
+            "Name": "Kiran",
+            "Branch": "IT",
+            "Score": 72,
+            "Status": "Pass"
+        },
+        {
+            "ID": "106",
+            "Name": "Anjali",
+            "Branch": "CSE",
+            "Score": 95,
+            "Status": "Pass"
+        },
+        {
+            "ID": "108",
+            "Name": "Neha",
+            "Branch": "AIML",
+            "Score": 78,
+            "Status": "Pass"
+        },
+        {
+            "ID": "109",
+            "Name": "Arjun",
+            "Branch": "CSE",
+            "Score": 81,
+            "Status": "Pass"
+        },
+        {
+            "ID": "110",
+            "Name": "Pooja",
+            "Branch": "IT",
+            "Score": 90,
+            "Status": "Pass"
+        },
+        {
+            "ID": "112",
+            "Name": "Vikas",
+            "Branch": "CSE",
+            "Score": 74,
+            "Status": "Pass"
+        }
+    ]
+}
